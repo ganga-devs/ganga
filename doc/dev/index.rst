@@ -34,7 +34,7 @@ To get started with contributing & making changes to the Ganga Codebase:
 
    .. code-block:: bash
 
-      pip install -e .[dev]
+      pip install -e ".[dev]"
 
    Now all changes made to the Ganga codebase will be reflected real-time
 
