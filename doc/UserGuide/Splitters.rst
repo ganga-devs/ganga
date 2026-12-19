@@ -1,10 +1,10 @@
 Splitters
 =========
 
-One of the main benefits of Ganga is it's ability to split a job description across many subjobs, changing the
+One of the main benefits of Ganga is its ability to split a job description across many subjobs, changing the
 input data or arguments appropriately for each. Ganga then keeps these subjobs organised with the parent master
 job but keeps track of all their status, etc. individually. There are two main splitters that are provided in Ganga
-Core which are detailed below. You can see which splitter are available with
+Core which are detailed below. You can see which splitters are available with
 
 .. code-block:: python
 
@@ -26,7 +26,7 @@ Using the prime factorisation example from the Tutorial plugin (:doc:`TutorialPl
             inputdata = PrimeTableDataset(table_id_lower=1, table_id_upper=30), \
             splitter = PrimeFactorizerSplitter(numsubjobs=10))
 
-After the job and been submitted and finished, the output of each of the subjobs will be available. Remember that ganga is just a standard Python prompt, so we can use standard Python syntax
+After the job has been submitted and finished, the output of each of the subjobs will be available. Remember that ganga is just a standard Python prompt, so we can use standard Python syntax
 
 .. code-block:: python
 
@@ -37,7 +37,7 @@ See the section :doc:`PostProcessors` for how we can merge the output into a sin
 ArgSplitter
 -----------
 
-For a job that is using an `Executable` application, it is very common that you want to run it multiple times with a different set of arguments (like a random number seed). The `ArgSplitter` can do exactly that. For each of the subjobs created, it will replace the arguments for the job with one from the array of array of arguments provided to the splitter. So
+For a job that is using an `Executable` application, it is very common that you want to run it multiple times with a different set of arguments (like a random number seed). The `ArgSplitter` can do exactly that. For each of the subjobs created, it will replace the arguments for the job with one from the array of arrays of arguments provided to the splitter. So
 
 .. code-block:: python
 
@@ -50,7 +50,7 @@ will create two subjobs where the ``Hello World`` of the default executable argu
 GenericSplitter
 ---------------
 
-The ``GenericSplitter`` is a useful tool to split a job based on arguments or parameters in an application or backend. You can specify whatever attribute you want to split over within the job as a string using the ``attribute`` option. The example below illustrate how you can use it to do the same as the ``ArgSplitter``.
+The ``GenericSplitter`` is a useful tool to split a job based on arguments or parameters in an application or backend. You can specify whatever attribute you want to split over within the job as a string using the ``attribute`` option. The example below illustrates how you can use it to do the same as the ``ArgSplitter``.
 
 .. literalinclude:: ../../ganga/GangaCore/test/GPI/TutorialTests.py
     :start-after: # -- SPLITTERS BASICUSE START
@@ -97,8 +97,8 @@ This will produce subjobs with the exe and environment:
 GangaDatasetSplitter
 -------------------
 
-The ``GangaDatasetSplitter`` is provided as an easy way of splitting over a number input data files given in the
-``inputdata`` field of a job. The splitter will create a subjob with the maximum number of file specified
+The ``GangaDatasetSplitter`` is provided as an easy way of splitting over a number of input data files given in the
+``inputdata`` field of a job. The splitter will create a subjob with the maximum number of files specified
 (default is 5). A typical example is:
 
 .. literalinclude:: ../../ganga/GangaCore/test/GPI/TutorialTests.py
