@@ -34,7 +34,7 @@ To get started with contributing & making changes to the Ganga Codebase:
 
    .. code-block:: bash
 
-      pip install -e .[dev]
+      pip install -e ".[dev]"
 
    Now all changes made to the Ganga codebase will be reflected real-time
 
@@ -148,7 +148,7 @@ At the core of a lot of Ganga is :class:`~.GangaObject`.
 This is a class which provides most of the core functionality of Ganga including persistency, typed attribute checking and simplified construction.
 
 .. note::
-    There is currently some work being done to replace the existing implementation if ``GangaObject`` with a simpler version.
+    There is currently some work being done to replace the existing implementation of ``GangaObject`` with a simpler version.
     The user-facing interface should not change at all but more modern Python features will be used to simplify the code.
     This will also affect how schemas are defined but not how they are presented or persisted.
 
@@ -167,7 +167,7 @@ Firstly it is a reduced set of objects so that the user is not bombarded with im
 Secondly, all ``GangaObjects`` available through the GPI are wrapped in a runtime-generated class called a *proxy*.
 
 These proxy classes exist for a number of reasons but primarily they are there for access control.
-While a ``GangaObject`` can has as many functions and attributes as it likes,
+While a ``GangaObject`` can have as many functions and attributes as it likes,
 only those attributes in the schema and those methods which are explicitly exported will be available to users of the proxy class.
 
 When working on internal Ganga code, you should never have to deal with any proxy objects at all.
@@ -187,7 +187,7 @@ When an instance of a proxy class is created, the `_impl` attribute of the insta
 Repository
 ----------
 
-A repository is the physical storage of data on disk (usually persisted ``GangaObjects``) as well as library interface to it.
+A repository is the physical storage of data on disk (usually persisted ``GangaObjects``) as well as a library interface to it.
 
 Registry
 --------
@@ -200,7 +200,7 @@ Job monitoring
 IGangaFile
 ----------
 
-All file types as of Ganga 6.1 inherit from ``IGangaFile``. This main exception to this is the ``File`` object which as of 05/05/2016 is used as it still has more features than the ``IGangaFile`` inheirted classes do.
+All file types as of Ganga 6.1 inherit from ``IGangaFile``. This main exception to this is the ``File`` object which as of 05/05/2016 is used as it still has more features than the ``IGangaFile`` inherited classes do.
 
 +-------------------+--------------------------------------------------------------------------------------------------------+---------------+
 | Attribute         | Use/Doc                                                                                                | Return type   |

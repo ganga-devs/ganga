@@ -13,7 +13,7 @@ There are several ways to install and run Ganga:
 Binder
 ^^^^^^
 
-For testing, you can run Ganga within the Binder service. Simply follow the link https://mybinder.org/v2/gh/ganga-devs/ganga/BinderTutorial and in a terminal start Ganga. The parts of Ganga that connects to remote services will be limited due to the restricted connectivity of the Binder containers.
+For testing, you can run Ganga within the Binder service. Simply follow the link https://mybinder.org/v2/gh/ganga-devs/ganga/BinderTutorial and in a terminal start Ganga. The parts of Ganga that connect to remote services will be limited due to the restricted connectivity of the Binder containers.
 
 CVMFS
 ^^^^^
@@ -61,7 +61,7 @@ Now each time you want to use Ganga in a new shell, you have to activate the vir
     . bin/activate
     ganga
 
-From Github
+From GitHub
 ^^^^^^^^^^^
 
 .. code-block:: bash
@@ -85,7 +85,7 @@ Starting Ganga
 --------------
 
 As described above, to run Ganga simply execute ``ganga`` (for PyPI install), ``<installdir>/bin/ganga``
-(for other installs) or the helper script in CVMFS. This will start Ganga and it's associated threads as
+(for other installs) or the helper script in CVMFS. This will start Ganga and its associated threads as
 well as provide you with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI) on
 top of the usual IPython functionality:
 
@@ -166,7 +166,7 @@ If all goes well, you should see the job submit:
 
 .. image:: first_job.gif
   :width: 1139
-  :alt: Creation and submission of Hellow World job
+  :alt: Creation and submission of Hello World job
 
 .. code-block:: python
 
@@ -212,7 +212,7 @@ To check the ``stdout/stderr`` of a job, you can use the peek method
 
 Copy a job
 ----------
-You can copy and old job, modify its attributes and then submit it as a new one
+You can copy an old job, modify its attributes and then submit it as a new one
 
 .. code-block:: python
 
@@ -232,7 +232,7 @@ As described above, the `jobs` command will show you the state of your jobs in t
 Scripting and Batch Mode
 ------------------------
 
-You can put your ganga commands into a python script
+You can put your Ganga commands into a Python script
 
 .. code-block:: bash
 
