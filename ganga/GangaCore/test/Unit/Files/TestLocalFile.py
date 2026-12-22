@@ -33,6 +33,21 @@ class TestLocalFile(GangaUnitTest):
 
         [os.remove(filename) for filename in self.local_file_list]
 
+    def test_refinalizing_condor_output_does_not_duplicate_local_files(self):
+        from GangaCore.GPI import Condor, Job, LocalFile
+        from GangaCore.GPIDev.Base.Proxy import stripProxy
+
+        job = Job(backend=Condor(), outputfiles=[LocalFile("*.root")])
+        raw_job = stripProxy(job)
+        outputdir = raw_job.getOutputWorkspace(create=True).getPath()
+
+        for name in ("first.root", "second.root"):
+            with open(os.path.join(outputdir, name), "w"):
+                pass
+            raw_job.postprocessoutput(raw_job.outputfiles, outputdir)
+
+        self.assertEqual(sorted(f.namePattern for f in job.outputfiles), ["first.root", "second.root"])
+
     # Removing a LocalFile requires keyboard confirmation. Mock the input to always return 'y'
     @patch('builtins.input', return_value='y')
     def test_remove_localfile(self, input_mock):
