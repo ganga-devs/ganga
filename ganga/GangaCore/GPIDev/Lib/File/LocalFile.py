@@ -136,8 +136,13 @@ class LocalFile(IGangaFile):
         if self.localDir:
             fileName = path.join(self.localDir, fileName)
 
+        # A resumed job can run postprocessing more than once. Keep previous
+        # matches, while still adding output that appeared since the last pass.
+        matched = {f.namePattern for f in self.subfiles}
         for currentFile in glob.glob(path.join(sourceDir, fileName)):
             base_name = path.basename(currentFile)
+            if base_name in matched:
+                continue
 
             d = LocalFile(base_name)
             d.compressed = self.compressed
